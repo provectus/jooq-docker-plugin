@@ -1,42 +1,39 @@
-# Getting Started
+# hops-jooq-docker-plugin
 
-## lh-jooq-docker-plugin
-### !!!The plugin isn't added to any artifactory yet!!!
-
-It is a gradle plugin that (during build time) creates docker container of PostgreSQL database, applies migrations (from `src/main/resources/db/migration` by default) and generated jOOQ files based on resulting schema
+A Gradle plugin that creates a Docker container of PostgreSQL database during build time, applies migrations (from `src/main/resources/db/migration` by default) and generates jOOQ files based on the resulting schema.
 
 ## How to use
-1. add provectus artifactory to `settigns.gradle.kts` 
-2. add plugin to project `plugins` definitions:
- ```kotlin
+
+1. Add the plugin to your project's `plugins` block:
+```kotlin
 plugins {
     id("com.provectus.plugin.jooqDockerGenerator") version "<version>"
 }
 ```
-3. (OPTIONAL) configure plugin:
+
+2. (Optional) Configure the plugin:
 ```kotlin
-jooqDockerGenerator {
-    // all of these are default values
-    generatorName = GeneratorName.JAVA
-    inputSchema = "public"
+jooqGenerator {
+    // All of these are default values
+    generatorName = "org.jooq.codegen.KotlinGenerator"
+    inputSchema = "hopsplatform"
     excludes = "flyway_schema_history"
     proxy = ""
     imageName = "postgres:15-alpine"
-    packageName = "com.provectus.generated.jooq"
-    migrationsDir = "src/main/resources/db/migration"
+    packageName = ""
+    migrationDir = "src/main/resources/db/migration"
     outputDir = "generated/jooq"
-    // see configuration details for Generator at https://www.jooq.org/doc/latest/manual/code-generation/codegen-advanced/
-    generator = Generator()
 }
 ```
-4. add generated dir to kotlin and/or java sourceSets:
+
+3. Add the generated directory to your Kotlin and/or Java source sets:
 ```kotlin
 kotlin {
     sourceSets {
         val main by getting {
-            val jooqDockerGenerate by tasks.getting(JooqDockerGeneratorTask::class)
+            val jooqGenerate by tasks.getting(JooqGeneratorTask::class)
             kotlin.srcDirs(
-                jooqDockerGenerate.outputs,
+                jooqGenerate.outputs,
             )
         }
     }
@@ -45,11 +42,20 @@ kotlin {
 java {
     sourceSets {
         val main by getting {
-            val jooqDockerGenerate by tasks.getting(JooqDockerGeneratorTask::class)
+            val jooqGenerate by tasks.getting(JooqGeneratorTask::class)
             java.srcDirs(
-                jooqDockerGenerate.outputs,
+                jooqGenerate.outputs,
             )
         }
     }
 }
 ```
+
+## Features
+
+- Docker-based PostgreSQL database setup
+- Flyway migration support
+- jOOQ code generation
+- Kotlin and Java compatibility
+- Configurable database schema and exclusions
+- Integration with Gradle build lifecycle
