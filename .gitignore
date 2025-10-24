@@ -38,3 +38,8 @@ out/
 
 ### Kotlin ###
 .kotlin
+
+### AI ###
+.claude
+.awos
+CLAUDE.md

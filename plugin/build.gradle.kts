@@ -7,9 +7,10 @@ plugins {
 
 group = "com.provectus.plugin"
 val artifact = "jooqDockerGenerator"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
+    mavenLocal()
     mavenCentral()
 }
 
@@ -56,6 +57,7 @@ gradlePlugin {
 
 publishing {
     repositories {
+        mavenLocal()
         maven {
             name = "GitLabPackages"
             url = uri("https://gitlab.provectus.com/api/v4/projects/1234/packages/maven")
